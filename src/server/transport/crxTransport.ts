@@ -136,7 +136,7 @@ export class CrxTransport implements ConnectionTransport {
 
   async attach(tabId: number) {
     let targetId = this._tabToTarget.get(tabId);
-
+    console.log('attach', tabId, targetId);
     if (!targetId) {
       const debuggee = { tabId };
       await chrome.debugger.attach(debuggee, '1.3');
@@ -144,7 +144,7 @@ export class CrxTransport implements ConnectionTransport {
       // we don't create a new browser context, just return the current one
       const { targetInfo } = await this._send(debuggee, 'Target.getTargetInfo');
       targetId = targetInfo.targetId;
-
+      console.log('targetId', targetId, targetInfo, tabId);
       // force browser to create a page
       this._emitAttachedToTarget(tabId, targetInfo);
 

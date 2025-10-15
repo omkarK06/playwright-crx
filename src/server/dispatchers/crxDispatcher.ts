@@ -41,6 +41,7 @@ export class CrxApplicationDispatcher extends Dispatcher<CrxApplication, channel
 
   constructor(scope: CrxDispatcher, crxApplication: CrxApplication) {
     const context = new BrowserContextDispatcher(scope, crxApplication._context());
+    console.log('CrxApplicationDispatcher', context, scope, crxApplication, 'CrxApplication', { context });
     super(scope, crxApplication, 'CrxApplication', { context });
     this._context = context;
     this.addObjectListener(CrxApplication.Events.RecorderHide, () => {

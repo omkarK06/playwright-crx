@@ -36,6 +36,7 @@ export class Crx extends ChannelOwner<channels.CrxChannel> implements api.Crx {
 
   async start(options?: channels.CrxStartOptions) {
     if (!this._crxApplication) {
+      console.log('start channel', options, this._channel)
       this._crxApplication = from<CrxApplication>((await this._channel.start(options ?? {})).crxApplication);
       this._crxApplication.on('close', () => {
         this._crxApplication = undefined;
@@ -114,6 +115,7 @@ export class CrxApplication extends ChannelOwner<channels.CrxApplicationChannel>
   }
 
   async attach(tabId: number) {
+    console.log('attach in crxx', tabId)
     return from<Page>((await this._channel.attach({ tabId })).page);
   }
 

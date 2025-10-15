@@ -85,6 +85,15 @@ async function getCrxApp() {
 }
 
 async function attach(tab: chrome.tabs.Tab) {
+  chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
+    // tabs will be an array of Tab objects, but there will only be one item in this array since we've specified active and currentWindow.
+    // So, you can directly access tabs[0].
+    var activeTab = tabs[0];
+    tab = activeTab;
+    console.log(tab, attachedTabIds);
+    // You can now use activeTabId as needed
+  });
+
   if (!tab?.id || attachedTabIds.has(tab.id)) return;
   const tabId = tab.id;
 
@@ -92,14 +101,17 @@ async function attach(tab: chrome.tabs.Tab) {
   chrome.action.disable();
 
   const crxApp = await getCrxApp();
+  
+  console.log('crx app', crxApp);
 
   try {
     if (crxApp.recorder.isHidden())
       await crxApp.recorder.show({ mode: 'recording' });
 
-    await crxApp.attach(tabId);
+      await crxApp.attach(tabId);
   } catch (e) {
     // we just open a new page and attach it
+    console.log('Error attaching' + 'create new page', e);
     await crxApp.newPage();
   } finally {
     chrome.action.enable();

@@ -63,7 +63,9 @@ export class Crx extends SdkObject {
       tracesDir: '/crx/traces',
       ...options
     };
+    console.log('start', this.attribution.playwright, transport, browserOptions)
     const browser = await CRBrowser.connect(this.attribution.playwright, transport, browserOptions);
+    console.log('browser', browser, transport)
     return new CrxApplication(browser, transport);
   }
 

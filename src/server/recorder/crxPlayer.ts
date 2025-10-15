@@ -111,8 +111,11 @@ export default class Player extends EventEmitter {
     if (!page && action.name !== 'openPage') throw Error(`Could not find page with alias '${action.pageAlias}'`);
 
     const [frame, selector] = page ? this._getFrameAndSelector(page, action) : [];
+   
+    console.log('frame', frame, 'selector', selector, 'action', action, 'page', page);
 
     const perform = async (actionName: string, params: any, cb: (callMetadata: CallMetadata) => Promise<any>) => {
+      console.log(actionName, params, cb)
       const callMetadata: CallMetadata = {
         id: `call@${createGuid()}`,
         apiName: 'frame.' + actionName,
@@ -242,6 +245,7 @@ export default class Player extends EventEmitter {
 
   private _getFrameAndSelector(page: Page, action: ActionWithContext): [Frame, string | undefined] {
     // same rules as applied in LanguageGenerator.generateAction
+    console.log('page :', page)
     const selector = (action as any).selector;
 
     if (!action.frame) return [page.mainFrame(), selector];

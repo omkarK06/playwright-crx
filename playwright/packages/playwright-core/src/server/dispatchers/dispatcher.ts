@@ -173,6 +173,8 @@ export class RootDispatcher extends Dispatcher<{ guid: '' }, any, any> {
   }
 
   async initialize(params: channels.RootInitializeParams): Promise<channels.RootInitializeResult> {
+    // eslint-disable-next-line no-console
+    console.log('initialize root dispatcher', params);
     assert(this.createPlaywright);
     assert(!this._initialized);
     this._initialized = true;

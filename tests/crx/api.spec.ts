@@ -19,6 +19,7 @@ type Tab = chrome.tabs.Tab;
 
 test('should work @smoke', async ({ runCrxTest }) => {
   await runCrxTest(async ({ expect, crxApp }) => {
+    console.log('started running crx api test');
     const numPages = crxApp.pages().length;
     const newPage = await crxApp.newPage();
     expect(crxApp.pages()).toHaveLength(numPages + 1);

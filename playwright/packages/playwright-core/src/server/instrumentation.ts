@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 /**
  * Copyright (c) Microsoft Corporation. All rights reserved.
  *
@@ -52,6 +53,8 @@ export class SdkObject extends EventEmitter {
     this.instrumentation = parent.instrumentation;
     if (process.env._PW_INTERNAL_COUNT_SDK_OBJECTS)
       kTestSdkObjects.add(this);
+
+    console.log('SdkObject constructor', this.guid, this.attribution, this.instrumentation,  'parent', parent);
   }
 }
 

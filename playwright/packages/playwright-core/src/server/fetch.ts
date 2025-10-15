@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 /**
  * Copyright (c) Microsoft Corporation.
  *
@@ -544,9 +545,11 @@ export class GlobalAPIRequestContext extends APIRequestContext {
       timeoutSettings,
     };
     this._tracing = new Tracing(this, options.tracesDir);
+    console.log('new GlobalAPIRequestContext', options, this.tracing);
   }
 
   override tracing() {
+
     return this._tracing;
   }
 

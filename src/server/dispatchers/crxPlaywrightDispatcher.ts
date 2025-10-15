@@ -48,6 +48,7 @@ export class CrxPlaywrightDispatcher extends Dispatcher<Playwright, channels.Pla
   }
 
   async newRequest(params: channels.PlaywrightNewRequestParams): Promise<channels.PlaywrightNewRequestResult> {
+    console.log('newRequest', params);
     const request = new GlobalAPIRequestContext(this._object, params);
     return { request: APIRequestContextDispatcher.from(this.parentScope(), request) };
   }

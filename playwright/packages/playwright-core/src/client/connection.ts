@@ -142,11 +142,21 @@ export class Connection extends EventEmitter {
     return await new Promise((resolve, reject) => this._callbacks.set(id, { resolve, reject, apiName, type, method }));
   }
 
+  /**
+   * Dispatches a message received from the connection.
+   *
+   * @param message - The message object to be dispatched.
+   * @returns void
+   * @throws Error if the command to respond cannot be found or if the object to execute the method on cannot be found.
+   */
   dispatch(message: object) {
     if (this._closedError)
       return;
 
     const { id, guid, method, params, result, error, log } = message as any;
+
+    // If the id property is present, it means that the message is a response to a previous request sent by the client
+    // If the id property is not present, it means that the message is an event from the server.
     if (id) {
       if (debugLogger.isEnabled('channel'))
         debugLogger.log('channel', '<RECV ' + JSON.stringify(message));

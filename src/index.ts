@@ -29,6 +29,8 @@ export { setUnderTest as _setUnderTest } from 'playwright-core/lib/utils';
 
 const playwright = new CrxPlaywright();
 
+console.log('playwright', playwright);
+
 const clientConnection = new CrxConnection();
 const dispatcherConnection = new DispatcherConnection(true /* local */);
 
@@ -41,6 +43,7 @@ const rootScope = new RootDispatcher(dispatcherConnection);
 // Initialize Playwright channel.
 new CrxPlaywrightDispatcher(rootScope, playwright);
 const playwrightAPI = clientConnection.getObjectWithKnownName('Playwright') as CrxPlaywrightAPI;
+console.log('playwrightAPI', playwrightAPI);
 
 // Switch to async dispatch after we got Playwright object.
 dispatcherConnection.onmessage = message => setImmediate(() => clientConnection.dispatch(message));
@@ -48,6 +51,7 @@ clientConnection.onmessage = message => setImmediate(() => dispatcherConnection.
 
 clientConnection.toImpl = (x: any) => x ? dispatcherConnection._dispatchers.get(x._guid)!._object : dispatcherConnection._dispatchers.get('');
 (playwrightAPI as any)._toImpl = clientConnection.toImpl;
+console.log('playwrightAPI', clientConnection.toImpl);
 
 export const { _crx: crx } = playwrightAPI;
 export default playwrightAPI;

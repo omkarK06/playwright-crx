@@ -25,8 +25,16 @@ export class CrxConnection extends Connection {
     this.useRawBuffers();
   }
 
+  /**
+   * Dispatches a message to the appropriate handler based on the method.
+   * If the method is '__create__', it creates a new instance of the specified type.
+   * 
+   * @param message - The message object to be dispatched.
+   */
   dispatch(message: object): void {
     const { guid: parentGuid, method, params } = message as any;
+
+    console.log('dispatch message', message, parentGuid, method, params);
 
     if (method === '__create__') {
       const { type, guid } = params;
